@@ -1,0 +1,46 @@
+# Configuración de etiquetas (labels) para Issues y PRs
+# Puede aplicarse con herramientas como github-label-sync
+
+- name: "bug"
+  color: "d73a4a"
+  description: "Algo no está funcionando correctamente"
+
+- name: "enhancement"
+  color: "a2eeef"
+  description: "Nueva característica o mejora solicitada"
+
+- name: "documentation"
+  color: "0075ca"
+  description: "Mejoras o adiciones a la documentación"
+
+- name: "security"
+  color: "e4e669"
+  description: "Relacionado con la seguridad del proyecto"
+
+- name: "dependencies"
+  color: "0366d6"
+  description: "Actualizaciones de dependencias"
+
+- name: "good first issue"
+  color: "7057ff"
+  description: "Buena opción para nuevos colaboradores"
+
+- name: "help wanted"
+  color: "008672"
+  description: "Se necesita ayuda adicional"
+
+- name: "wontfix"
+  color: "ffffff"
+  description: "No se trabajará en esto"
+
+- name: "duplicate"
+  color: "cfd3d7"
+  description: "Este issue o PR ya existe"
+
+- name: "in progress"
+  color: "fbca04"
+  description: "Trabajo en curso"
+
+- name: "review needed"
+  color: "e99695"
+  description: "Requiere revisión"

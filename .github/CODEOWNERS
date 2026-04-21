@@ -1,0 +1,16 @@
+# Estos propietarios serán los revisores predeterminados para los cambios en
+# las áreas del repositorio especificadas.
+
+# Para todos los archivos en el repositorio:
+*       @usuario_o_equipo
+
+# Archivos de configuración y seguridad:
+/config/ @equipo_seguridad
+SECURITY.md @equipo_seguridad
+
+# Archivos de infraestructura:
+/infrastructure/ @equipo_devops
+/deploy/ @equipo_devops
+
+# Documentación:
+/docs/ @equipo_documentacion

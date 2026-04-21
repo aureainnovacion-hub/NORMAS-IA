@@ -1,0 +1,21 @@
+# Configuración de Gitleaks para escaneo de secretos
+# Más información: https://github.com/gitleaks/gitleaks
+
+title = "Configuración de Gitleaks"
+
+[extend]
+# Usar las reglas predeterminadas de Gitleaks como base
+useDefault = true
+
+[allowlist]
+description = "Archivos y patrones globalmente permitidos"
+paths = [
+    '''example\.env''',
+    '''\.gitleaks\.toml''',
+]
+regexes = [
+    # Permitir valores de ejemplo en archivos de documentación
+    '''EXAMPLE_''',
+    '''YOUR_''',
+    '''REPLACE_WITH_''',
+]

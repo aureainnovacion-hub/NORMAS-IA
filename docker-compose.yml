@@ -1,0 +1,84 @@
+version: '3.8'
+
+# ==============================================================
+# Docker Compose - Entorno de Desarrollo
+# Este archivo levanta toda la infraestructura local necesaria.
+# ==============================================================
+
+services:
+  # 1. Base de Datos
+  db:
+    image: postgres:15-alpine
+    container_name: ${APP_NAME:-plantilla}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_DATABASE:-plantilla_dev}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./apps/database/schema:/docker-entrypoint-initdb.d # Scripts de inicialización
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Caché / Redis
+  redis:
+    image: redis:7-alpine
+    container_name: ${APP_NAME:-plantilla}-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # 3. Backend (API)
+  backend:
+    build:
+      context: ./apps/backend
+      target: dev # Usa la capa de desarrollo del multi-stage Dockerfile
+    container_name: ${APP_NAME:-plantilla}-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./apps/backend:/app
+      - /app/node_modules # Previene sobreescribir node_modules con el volumen local
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - REDIS_HOST=redis
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # 4. Frontend (UI)
+  frontend:
+    build:
+      context: ./apps/frontend
+      target: dev # Usa la capa de desarrollo
+    container_name: ${APP_NAME:-plantilla}-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - REACT_APP_API_URL=http://localhost:${BACKEND_PORT:-8000}/api
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  redis_data:
